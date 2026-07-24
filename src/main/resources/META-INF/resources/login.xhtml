@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Bodega CEPA | Iniciar sesión</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <style>
+        :root {
+            --cafe-oscuro: #4a2f28;
+            --cafe-medio: #6d4c41;
+            --crema: #f7f3ef;
+            --accion: #1976d2;
+            --peligro: #c62828;
+            --fondo: #eef1f4;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { min-height: 100%; }
+
+        body {
+            margin: 0;
+            color: #263238;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 12% 12%, rgba(109, 76, 65, .14), transparent 27rem),
+                linear-gradient(145deg, var(--fondo), var(--crema));
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 28px 16px;
+        }
+
+        .login-card {
+            width: min(100%, 430px);
+            overflow: hidden;
+            border: 1px solid rgba(74, 47, 40, .13);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 22px 60px rgba(50, 44, 42, .16);
+        }
+
+        .login-accent {
+            height: 7px;
+            background: linear-gradient(90deg, var(--cafe-oscuro), var(--cafe-medio), var(--accion));
+        }
+
+        .login-content { padding: 34px 38px 30px; }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 15px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            color: #fff;
+            background: var(--cafe-oscuro);
+            box-shadow: 0 9px 24px rgba(74, 47, 40, .24);
+        }
+
+        .brand-icon .pi { font-size: 2rem; }
+
+        .brand h1 {
+            margin: 0;
+            color: var(--cafe-oscuro);
+            font-size: 1.9rem;
+            letter-spacing: -.03em;
+        }
+
+        .brand p {
+            margin: 7px 0 0;
+            color: #607078;
+            font-size: .96rem;
+        }
+
+        .field-help {
+            margin: 5px 0 16px;
+            color: #68777e;
+            font-size: .82rem;
+        }
+
+        .password-field,
+        .password-field input {
+            width: 100%;
+        }
+
+        .login-button {
+            width: 100%;
+            min-height: 45px;
+            margin-top: 7px;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+            background: var(--accion) !important;
+            border-color: var(--accion) !important;
+        }
+
+        .admin-note {
+            margin: 22px 0 0;
+            padding-top: 17px;
+            text-align: center;
+            color: #6c777c;
+            border-top: 1px solid #e8ecee;
+            font-size: .8rem;
+        }
+
+        .admin-note .pi {
+            margin-right: 5px;
+            color: var(--cafe-medio);
+        }
+
+        .ui-message-error,
+        .ui-messages-error {
+            width: 100%;
+            margin: 8px 0 14px;
+            border-radius: 7px;
+        }
+
+        .loading-mask {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            background: rgba(247, 243, 239, .72);
+            backdrop-filter: blur(2px);
+        }
+
+        .loading-box {
+            padding: 17px 22px;
+            color: var(--cafe-oscuro);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .15);
+            font-weight: 700;
+        }
+
+        .loading-box .pi {
+            margin-right: 9px;
+            color: var(--accion);
+            font-size: 1.2rem;
+        }
+
+        input:focus,
+        button:focus {
+            outline: 3px solid rgba(25, 118, 210, .24) !important;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .login-content { padding: 29px 23px 25px; }
+            .brand h1 { font-size: 1.65rem; }
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <p:ajaxStatus>
+        <f:facet name="start">
+            <div class="loading-mask" role="status" aria-live="polite">
+                <div class="loading-box">
+                    <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                    Verificando acceso...
+                </div>
+            </div>
+        </f:facet>
+    </p:ajaxStatus>
+
+    <main class="login-page">
+        <section class="login-card" aria-labelledby="loginTitle">
+            <div class="login-accent"></div>
+            <div class="login-content">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <i class="pi pi-box"></i>
+                    </div>
+                    <h1 id="loginTitle">Bodega CEPA</h1>
+                    <p>Sistema de gestión de productos</p>
+                </div>
+
+                <h:form id="formLogin">
+                    <p:messages id="mensajes"
+                                closable="true"
+                                showDetail="true"
+                                skipDetailIfEqualsSummary="true"/>
+
+                    <b:inputText id="usuario"
+                                 label="Usuario"
+                                 value="#{loginBean.usuario}"
+                                 required="true"
+                                 requiredMessage="Escribe tu usuario."
+                                 autocomplete="username"
+                                 placeholder="Ingresa tu usuario">
+                        <p:ajax event="blur" update="mensajeUsuario"/>
+                    </b:inputText>
+                    <p:message id="mensajeUsuario" for="usuario"/>
+
+                    <label for="formLogin:clave_input">Contraseña</label>
+                    <p:password id="clave"
+                                value="#{loginBean.clave}"
+                                required="true"
+                                requiredMessage="Escribe tu contraseña."
+                                toggleMask="true"
+                                feedback="false"
+                                autocomplete="current-password"
+                                placeholder="Ingresa tu contraseña"
+                                styleClass="password-field"/>
+                    <p:message for="clave"/>
+                    <p class="field-help">Usa las credenciales administrativas asignadas.</p>
+
+                    <p:commandButton id="btnLogin"
+                                     value="Iniciar sesión"
+                                     icon="pi pi-sign-in"
+                                     action="#{loginBean.iniciarSesion}"
+                                     process="@form"
+                                     update="mensajes @form"
+                                     styleClass="login-button"
+                                     title="Acceder al inventario"/>
+                    <p:defaultCommand target="btnLogin"/>
+                </h:form>
+
+                <p class="admin-note">
+                    <i class="pi pi-lock" aria-hidden="true"></i>
+                    Acceso administrativo para la gestión escolar del inventario
+                </p>
+            </div>
+        </section>
+    </main>
+</h:body>
+</html>

@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Bodega CEPA</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 2cm;
+        }
+
+        :root {
+            --cafe: #4a2f28;
+            --cafe-medio: #6d4c41;
+            --crema: #f7f3ef;
+            --azul: #1976d2;
+            --verde: #2e7d32;
+            --gris: #eef1f4;
+            --texto: #263238;
+            --borde: #d7dde0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--texto);
+            background: #dfe3e6;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.45;
+        }
+
+        .page {
+            position: relative;
+            width: 215.9mm;
+            min-height: 279.4mm;
+            margin: 12mm auto;
+            padding: 20mm;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, .12);
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+
+        .salto-pagina {
+            page-break-before: always;
+            break-before: page;
+        }
+
+        .page-number {
+            position: absolute;
+            right: 20mm;
+            bottom: 10mm;
+            color: #7b878c;
+            font-size: 8.5pt;
+        }
+
+        .doc-header {
+            margin-bottom: 12mm;
+            padding-bottom: 5mm;
+            border-bottom: 2px solid var(--cafe);
+        }
+
+        .doc-header span {
+            color: var(--cafe-medio);
+            font-size: 8.5pt;
+            font-weight: bold;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            color: var(--cafe);
+        }
+
+        h1 {
+            margin: 0 0 8mm;
+            font-size: 25pt;
+            line-height: 1.15;
+        }
+
+        h2 {
+            margin: 0 0 6mm;
+            font-size: 19pt;
+            border-bottom: 1px solid #d8c9c2;
+            padding-bottom: 3mm;
+        }
+
+        h3 {
+            margin: 6mm 0 3mm;
+            font-size: 13pt;
+        }
+
+        p {
+            margin: 0 0 4mm;
+        }
+
+        ul, ol {
+            margin: 2mm 0 5mm;
+            padding-left: 7mm;
+        }
+
+        li {
+            margin-bottom: 1.5mm;
+        }
+
+        code {
+            color: #173b58;
+            background: #edf4f8;
+            border-radius: 3px;
+            padding: 1px 4px;
+            font-family: Consolas, monospace;
+            font-size: 9pt;
+        }
+
+        .cover {
+            display: flex;
+            min-height: 239mm;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(160deg, rgba(74,47,40,.98), rgba(109,76,65,.93)),
+                #4a2f28;
+            color: #fff;
+        }
+
+        .cover-mark {
+            width: 27mm;
+            height: 27mm;
+            margin-bottom: 12mm;
+            display: grid;
+            place-items: center;
+            border: 2px solid rgba(255,255,255,.75);
+            border-radius: 8mm;
+            background: rgba(255,255,255,.1);
+            font-size: 28pt;
+            font-weight: bold;
+        }
+
+        .cover h1 {
+            max-width: 150mm;
+            margin: 7mm 0 4mm;
+            color: #fff;
+            font-size: 29pt;
+        }
+
+        .cover .school {
+            font-size: 16pt;
+            font-weight: bold;
+        }
+
+        .cover .subtitle {
+            margin-bottom: 20mm;
+            color: #efe7e3;
+            font-size: 13pt;
+        }
+
+        .cover-data {
+            width: 125mm;
+            padding: 8mm;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 4mm;
+            background: rgba(255,255,255,.08);
+            text-align: left;
+        }
+
+        .cover-data p {
+            margin: 3mm 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7mm;
+        }
+
+        .card {
+            padding: 5mm;
+            border: 1px solid var(--borde);
+            border-radius: 3mm;
+            background: #fff;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3mm;
+            margin-top: 5mm;
+        }
+
+        .tech-item {
+            padding: 3mm 4mm;
+            border-left: 3px solid var(--azul);
+            background: #f5f8fa;
+        }
+
+        .flow {
+            margin: 7mm 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5mm;
+        }
+
+        .flow-box {
+            min-width: 27mm;
+            padding: 4mm 3mm;
+            border: 1px solid #c7d1d6;
+            border-radius: 3mm;
+            background: #f7f9fa;
+            text-align: center;
+            font-size: 9pt;
+            font-weight: bold;
+        }
+
+        .flow-arrow {
+            color: var(--azul);
+            font-size: 16pt;
+            font-weight: bold;
+        }
+
+        .figure {
+            margin: 6mm 0 4mm;
+            text-align: center;
+        }
+
+        .figure img {
+            display: block;
+            max-width: 100%;
+            max-height: 142mm;
+            margin: 0 auto;
+            object-fit: contain;
+            border: 1px solid #cfd6d9;
+            border-radius: 2mm;
+            background: #fff;
+        }
+
+        .figure.compact img {
+            max-height: 92mm;
+        }
+
+        .figure.wide img {
+            width: 100%;
+            max-height: 112mm;
+        }
+
+        figcaption {
+            margin-top: 2.5mm;
+            color: #657278;
+            font-size: 8.5pt;
+            font-style: italic;
+        }
+
+        .pending {
+            min-height: 31mm;
+            margin: 5mm 0;
+            display: grid;
+            place-items: center;
+            color: #68767c;
+            border: 2px dashed #aeb9be;
+            border-radius: 3mm;
+            background: #f6f8f9;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .pending small {
+            display: block;
+            margin-top: 2mm;
+            font-weight: normal;
+        }
+
+        table {
+            width: 100%;
+            margin: 5mm 0;
+            border-collapse: collapse;
+            font-size: 9pt;
+        }
+
+        th, td {
+            padding: 3mm;
+            border: 1px solid #ccd5d9;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: #fff;
+            background: var(--cafe-medio);
+        }
+
+        tr:nth-child(even) td {
+            background: #f7f8f9;
+        }
+
+        .note {
+            margin: 5mm 0;
+            padding: 4mm 5mm;
+            color: #324047;
+            border-left: 4px solid var(--azul);
+            background: #edf5fb;
+        }
+
+        .success {
+            border-left-color: var(--verde);
+            background: #edf7ee;
+        }
+
+        .endpoint {
+            white-space: nowrap;
+            font-family: Consolas, monospace;
+            font-size: 8.5pt;
+        }
+
+        .postman-grid {
+            margin-top: 5mm;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5mm;
+        }
+
+        .postman-grid .figure {
+            margin: 0;
+        }
+
+        .postman-grid .figure img {
+            max-height: 68mm;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 2.5mm 0 2.5mm 8mm;
+            border-bottom: 1px solid #e0e5e7;
+            position: relative;
+        }
+
+        .checklist li::before {
+            position: absolute;
+            left: 0;
+            color: var(--verde);
+            content: "✓";
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                font-size: 9.2pt;
+                line-height: 1.3;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .page {
+                width: auto;
+                min-height: 238mm;
+                margin: 0;
+                padding: 0;
+                overflow: visible;
+                box-shadow: none;
+            }
+
+            .doc-header {
+                margin-bottom: 7mm;
+                padding-bottom: 3mm;
+            }
+
+            h1 {
+                margin-bottom: 5mm;
+            }
+
+            h2 {
+                margin-bottom: 4mm;
+                padding-bottom: 2mm;
+                font-size: 17pt;
+            }
+
+            h3 {
+                margin: 4mm 0 2mm;
+                font-size: 12pt;
+            }
+
+            p {
+                margin-bottom: 2.5mm;
+            }
+
+            ul, ol {
+                margin-bottom: 3mm;
+            }
+
+            li {
+                margin-bottom: 1mm;
+            }
+
+            .card {
+                padding: 3.5mm;
+            }
+
+            .grid-2 {
+                gap: 4mm;
+            }
+
+            .flow {
+                margin: 4mm 0;
+                gap: 1.5mm;
+            }
+
+            .flow-box {
+                padding: 3mm 2mm;
+                font-size: 8pt;
+            }
+
+            .figure {
+                margin: 3.5mm 0 2.5mm;
+            }
+
+            .figure img {
+                max-height: 112mm;
+            }
+
+            .figure.compact img {
+                max-height: 74mm;
+            }
+
+            .figure.wide img {
+                max-height: 86mm;
+            }
+
+            figcaption {
+                margin-top: 1.5mm;
+                font-size: 7.5pt;
+            }
+
+            .pending {
+                min-height: 23mm;
+                margin: 3mm 0;
+            }
+
+            table {
+                margin: 3mm 0;
+                font-size: 8.2pt;
+            }
+
+            th, td {
+                padding: 2mm;
+            }
+
+            .note {
+                margin: 3mm 0;
+                padding: 3mm 4mm;
+            }
+
+            .postman-grid {
+                gap: 4mm;
+            }
+
+            .postman-grid .figure img {
+                max-height: 62mm;
+            }
+
+            img {
+                max-width: 100%;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            table, .card, .figure, .pending {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="page cover">
+        <div class="cover-mark">BC</div>
+        <div class="school">Colegio Español Padre Arrupe</div>
+        <h1>Sistema de Gestión de Productos - Bodega CEPA</h1>
+        <div class="subtitle">Documentación final de evaluación práctica</div>
+        <div class="cover-data">
+            <p><strong>Estudiante:</strong> ____________________________________</p>
+            <p><strong>Docente:</strong> _______________________________________</p>
+            <p><strong>Fecha:</strong> 24 de julio de 2026</p>
+        </div>
+        <div class="page-number">1</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Documentación final</span></div>
+        <h2>1. Introducción</h2>
+        <p>
+            Bodega CEPA es un sistema web académico que permite registrar y administrar
+            los productos de una bodega escolar. El proyecto reúne una interfaz visual,
+            persistencia en base de datos y una API REST para consultar o modificar la
+            información desde otros clientes.
+        </p>
+        <p>
+            El sistema fue desarrollado sobre el proyecto Maven existente, conservando
+            la arquitectura que ya funcionaba. Se incorporaron inicio de sesión, carga
+            de imágenes, una interfaz responsive y servicios JAX-RS sin cambiar a
+            Thymeleaf ni utilizar Spring Security.
+        </p>
+
+        <h2>2. Tecnologías utilizadas</h2>
+        <div class="tech-grid">
+            <div class="tech-item"><strong>Java 17</strong><br>Lenguaje objetivo del proyecto.</div>
+            <div class="tech-item"><strong>Spring Boot 4.0.7</strong><br>Arranque y configuración general.</div>
+            <div class="tech-item"><strong>Maven</strong><br>Dependencias y construcción.</div>
+            <div class="tech-item"><strong>Jakarta Faces</strong><br>Vistas XHTML y ciclo JSF.</div>
+            <div class="tech-item"><strong>JoinFaces</strong><br>Integración de JSF con Spring Boot.</div>
+            <div class="tech-item"><strong>BootsFaces</strong><br>Formularios y distribución visual.</div>
+            <div class="tech-item"><strong>PrimeFaces 15</strong><br>Tabla, diálogos, AJAX y archivos.</div>
+            <div class="tech-item"><strong>Spring Data JPA</strong><br>Acceso a los datos.</div>
+            <div class="tech-item"><strong>Hibernate</strong><br>Mapeo objeto-relacional.</div>
+            <div class="tech-item"><strong>MariaDB/MySQL</strong><br>Persistencia de productos e imágenes.</div>
+            <div class="tech-item"><strong>JAX-RS y Jersey</strong><br>Servicio REST en JSON.</div>
+            <div class="tech-item"><strong>IntelliJ IDEA y XAMPP</strong><br>Desarrollo y servidor de base de datos.</div>
+        </div>
+        <div class="page-number">2</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Arquitectura</span></div>
+        <h2>3. Arquitectura del sistema</h2>
+        <p>
+            El proyecto utiliza una organización por capas. Cada clase tiene una
+            responsabilidad específica, lo que facilita comprender y mantener el código.
+        </p>
+
+        <h3>Flujo de la interfaz JSF</h3>
+        <div class="flow">
+            <div class="flow-box">Vista XHTML</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoBean</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoService</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoDAO</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoRepository</div><div class="flow-arrow">→</div>
+            <div class="flow-box">MariaDB</div>
+        </div>
+
+        <h3>Flujo del servicio REST</h3>
+        <div class="flow">
+            <div class="flow-box">Cliente / Postman</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoResource</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoService</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoDAO</div><div class="flow-arrow">→</div>
+            <div class="flow-box">ProductoRepository</div><div class="flow-arrow">→</div>
+            <div class="flow-box">MariaDB</div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Capa visual</h3>
+                <p>
+                    <code>index.xhtml</code> y <code>login.xhtml</code> utilizan
+                    BootsFaces y PrimeFaces. Las acciones se ejecutan con AJAX.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Capa de datos</h3>
+                <p>
+                    La entidad <code>Producto</code> se almacena en MariaDB. La imagen
+                    se guarda como <code>LONGBLOB</code> junto con su tipo MIME.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Autenticación académica</h3>
+                <p>
+                    Un filtro Servlet verifica la sesión HTTP y protege la interfaz.
+                    La API se mantiene pública para realizar pruebas.
+                </p>
+            </div>
+            <div class="card">
+                <h3>API REST</h3>
+                <p>
+                    Jersey publica recursos JAX-RS bajo <code>/api</code>. Los DTOs
+                    evitan incluir el BLOB completo en cada respuesta JSON.
+                </p>
+            </div>
+        </div>
+        <div class="page-number">3</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Funcionalidades</span></div>
+        <h2>4. Funcionalidades principales</h2>
+        <div class="grid-2">
+            <div>
+                <ul class="checklist">
+                    <li>Inicio y cierre de sesión mediante sesión HTTP.</li>
+                    <li>Listado de productos almacenados.</li>
+                    <li>Registro de productos nuevos.</li>
+                    <li>Edición sin perder la imagen anterior.</li>
+                    <li>Eliminación con confirmación.</li>
+                    <li>Vista detallada de cada producto.</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="checklist">
+                    <li>Carga, reemplazo y retiro de imágenes.</li>
+                    <li>Filtros por nombre y categoría.</li>
+                    <li>Ordenamiento y paginación inferior.</li>
+                    <li>Actualización parcial mediante AJAX.</li>
+                    <li>Persistencia en MariaDB.</li>
+                    <li>Servicio REST con JAX-RS.</li>
+                </ul>
+            </div>
+        </div>
+
+        <figure class="figure compact">
+            <img src="capturas/01-estructura-proyecto.png"
+                 alt="Estructura del proyecto BodegaCEPA en IntelliJ IDEA">
+            <figcaption>
+                Figura 1. Organización del proyecto en paquetes de autenticación,
+                configuración, DTO, bean, modelo, repositorio, recurso y servicio.
+            </figcaption>
+        </figure>
+
+        <div class="note">
+            La estructura original se conservó. Las clases nuevas complementan el
+            proyecto sin eliminar el controlador MVC, el servicio ni los repositorios.
+        </div>
+        <div class="page-number">4</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Inicio de sesión</span></div>
+        <h2>5. Control de acceso</h2>
+        <p>
+            La pantalla administrativa se protege con un mecanismo manual apropiado
+            para la evaluación. <code>AuthService</code> valida las credenciales
+            configuradas, <code>LoginBean</code> administra la sesión y
+            <code>LoginFilter</code> redirige a los visitantes no autenticados.
+        </p>
+
+        <div class="pending">
+            <div>[CAPTURA PENDIENTE]<small>Pantalla de inicio de sesión</small></div>
+        </div>
+
+        <figure class="figure compact">
+            <img src="capturas/02-login-bean.png"
+                 alt="Código del método iniciarSesion de LoginBean">
+            <figcaption>
+                Figura 2. Inicio de sesión, creación del atributo
+                <code>usuarioLogueado</code> y mensaje para credenciales incorrectas.
+            </figcaption>
+        </figure>
+
+        <h3>Comportamiento esperado</h3>
+        <ol>
+            <li>Sin sesión, <code>/index.xhtml</code> redirige a <code>/login.xhtml</code>.</li>
+            <li>Un intento incorrecto mantiene el usuario y limpia la contraseña.</li>
+            <li>Un acceso correcto guarda el usuario en la sesión HTTP.</li>
+            <li>Al cerrar sesión se invalida por completo la sesión actual.</li>
+        </ol>
+        <div class="page-number">5</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Interfaz principal</span></div>
+        <h2>6. Pantalla principal e inventario</h2>
+        <p>
+            La tabla muestra una miniatura, ID, nombre, categoría, precio y acciones.
+            Incluye búsqueda general, filtros por columna, ordenamiento, filas alternadas
+            y paginación solamente en la parte inferior.
+        </p>
+
+        <figure class="figure wide">
+            <img src="capturas/05-pantalla-principal.png"
+                 alt="Tabla principal del inventario Bodega CEPA">
+            <figcaption>
+                Figura 3. Inventario registrado con producto persistido, imagen,
+                filtros y botones de ver, editar y eliminar.
+            </figcaption>
+        </figure>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Experiencia de uso</h3>
+                <p>
+                    Los botones poseen íconos y textos de ayuda. Los mensajes de éxito
+                    o error se muestran mediante <code>p:growl</code>.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Diseño responsive</h3>
+                <p>
+                    La tabla usa reflow y los formularios reorganizan sus columnas en
+                    pantallas pequeñas.
+                </p>
+            </div>
+        </div>
+
+        <div class="pending">
+            <div>[CAPTURA PENDIENTE]<small>Confirmación antes de eliminar un producto</small></div>
+        </div>
+        <div class="page-number">6</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Administración de productos</span></div>
+        <h2>7. Formularios, imágenes y detalle</h2>
+        <p>
+            El formulario valida nombre, categoría y precio. PrimeFaces permite
+            seleccionar o arrastrar una imagen JPG, PNG o WebP de hasta 2 MB.
+            Durante una edición se conserva la imagen anterior si no se selecciona otra.
+        </p>
+
+        <div class="grid-2">
+            <figure class="figure compact">
+                <img src="capturas/07-formulario-producto.png"
+                     alt="Formulario de producto con vista previa de imagen">
+                <figcaption>
+                    Figura 4. Formulario con campos visibles, selector de archivos,
+                    vista previa y botón para quitar la imagen.
+                </figcaption>
+            </figure>
+
+            <figure class="figure compact">
+                <img src="capturas/06-detalle-producto.png"
+                     alt="Detalle de un producto con imagen">
+                <figcaption>
+                    Figura 5. Diálogo de detalle con imagen grande e información del
+                    producto.
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="note success">
+            <strong>Corrección PrimeFaces 15:</strong> los atributos
+            <code>sizeLimit</code>, <code>fileLimit</code> y
+            <code>allowTypes</code> se colocaron dentro de
+            <code>p:validateFile</code>. Esto eliminó el error
+            “Setter not found for property sizeLimit”.
+        </div>
+
+        <div class="pending">
+            <div>[CAPTURA PENDIENTE]<small>Edición de un producto existente</small></div>
+        </div>
+        <div class="page-number">7</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Persistencia</span></div>
+        <h2>8. Persistencia con MariaDB</h2>
+        <p>
+            La base de datos <code>bodegacepa</code> contiene la tabla
+            <code>productos</code>. Hibernate crea o actualiza su estructura y
+            Spring Data JPA realiza las operaciones mediante
+            <code>ProductoRepository</code>.
+        </p>
+
+        <figure class="figure compact">
+            <img src="capturas/03-producto-dao.png"
+                 alt="Código de ProductoDAO">
+            <figcaption>
+                Figura 6. ProductoDAO delega listar, agregar, editar, eliminar y buscar
+                en ProductoRepository.
+            </figcaption>
+        </figure>
+
+        <figure class="figure wide">
+            <img src="capturas/08-phpmyadmin-productos.png"
+                 alt="Registro de productos en phpMyAdmin">
+            <figcaption>
+                Figura 7. Registro almacenado en MariaDB con imagen BLOB y tipo
+                <code>image/jpeg</code>.
+            </figcaption>
+        </figure>
+
+        <div class="note">
+            La imagen permanece guardada después de reiniciar Spring Boot porque los
+            bytes se encuentran directamente en el campo <code>imagen LONGBLOB</code>.
+        </div>
+        <div class="page-number">8</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Servicio REST</span></div>
+        <h2>9. Endpoints REST</h2>
+        <table>
+            <thead>
+                <tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>GET</td><td class="endpoint">/api/productos</td><td>Lista todos los productos.</td></tr>
+                <tr><td>GET</td><td class="endpoint">/api/productos/{id}</td><td>Consulta un producto por ID.</td></tr>
+                <tr><td>POST</td><td class="endpoint">/api/productos</td><td>Crea un producto y devuelve 201.</td></tr>
+                <tr><td>PUT</td><td class="endpoint">/api/productos/{id}</td><td>Actualiza datos y conserva la imagen.</td></tr>
+                <tr><td>DELETE</td><td class="endpoint">/api/productos/{id}</td><td>Elimina y devuelve 204.</td></tr>
+                <tr><td>GET</td><td class="endpoint">/api/productos/{id}/imagen</td><td>Devuelve los bytes y tipo MIME.</td></tr>
+            </tbody>
+        </table>
+
+        <figure class="figure compact">
+            <img src="capturas/04-producto-resource.png"
+                 alt="Código de ProductoResource con anotaciones JAX-RS">
+            <figcaption>
+                Figura 8. Métodos POST, PUT y DELETE implementados con anotaciones
+                reales de JAX-RS.
+            </figcaption>
+        </figure>
+
+        <p>
+            Las respuestas usan <code>ProductoResponse</code>, por lo que el listado
+            no convierte el LONGBLOB en una cadena Base64 extensa. En su lugar se
+            indica si existe imagen y se proporciona su URL.
+        </p>
+        <div class="note success">
+            Las pruebas reales de GET, POST, PUT y DELETE se presentan en la página
+            siguiente con sus códigos de estado.
+        </div>
+        <div class="page-number">9</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Evidencias de Postman</span></div>
+        <h2>10. Pruebas de la API en Postman</h2>
+        <p>
+            Se probaron las operaciones principales contra la aplicación ejecutándose
+            en <code>http://localhost:8081</code>. Cada respuesta obtuvo el código HTTP
+            esperado.
+        </p>
+
+        <div class="postman-grid">
+            <figure class="figure">
+                <img src="capturas/09-postman-get-productos.png"
+                     alt="Prueba GET de productos en Postman">
+                <figcaption>
+                    Figura 9. GET /api/productos devuelve 200 OK y la lista JSON.
+                </figcaption>
+            </figure>
+
+            <figure class="figure">
+                <img src="capturas/10-postman-post-producto.png"
+                     alt="Prueba POST de producto en Postman">
+                <figcaption>
+                    Figura 10. POST /api/productos crea el producto y devuelve 201 Created.
+                </figcaption>
+            </figure>
+
+            <figure class="figure">
+                <img src="capturas/11-postman-put-producto.png"
+                     alt="Prueba PUT de producto en Postman">
+                <figcaption>
+                    Figura 11. PUT /api/productos/{id} actualiza y devuelve 200 OK.
+                </figcaption>
+            </figure>
+
+            <figure class="figure">
+                <img src="capturas/12-postman-delete-producto.png"
+                     alt="Prueba DELETE de producto en Postman">
+                <figcaption>
+                    Figura 12. DELETE /api/productos/{id} elimina y devuelve 204 No Content.
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="note success">
+            Los resultados comprueban que Jersey y JAX-RS funcionan junto con JSF,
+            Spring Data JPA y MariaDB.
+        </div>
+        <div class="page-number">10</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Uso y resolución de problemas</span></div>
+        <h2>11. Manual de usuario breve</h2>
+        <ol>
+            <li>Abrir XAMPP y encender el servicio MySQL/MariaDB.</li>
+            <li>Verificar que exista la base de datos <code>bodegacepa</code>.</li>
+            <li>Abrir el proyecto en IntelliJ IDEA.</li>
+            <li>Ejecutar la clase <code>BodegaCepaApplication</code>.</li>
+            <li>Abrir <code>http://localhost:8081/login.xhtml</code>.</li>
+            <li>Ingresar con las credenciales administrativas configuradas.</li>
+            <li>Agregar, consultar, editar o eliminar productos desde el inventario.</li>
+            <li>Usar “Cerrar sesión” cuando termine el trabajo.</li>
+        </ol>
+
+        <div class="pending">
+            <div>[CAPTURA PENDIENTE]<small>Consola con Spring Boot iniciado en el puerto 8081</small></div>
+        </div>
+
+        <h2>12. Problemas encontrados y soluciones</h2>
+        <table>
+            <thead>
+                <tr><th>Problema</th><th>Solución aplicada</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>El puerto 8080 estaba ocupado.</td>
+                    <td>Se configuró la aplicación para usar el puerto 8081.</td>
+                </tr>
+                <tr>
+                    <td>ProductoRepository se creó inicialmente como clase.</td>
+                    <td>Se definió como interfaz que extiende JpaRepository.</td>
+                </tr>
+                <tr>
+                    <td>Configuración de JSF con Spring Boot.</td>
+                    <td>Se utilizó el BOM y los starters compatibles de JoinFaces.</td>
+                </tr>
+                <tr>
+                    <td>Error sizeLimit en PrimeFaces 15.</td>
+                    <td>Las reglas de archivo se movieron a p:validateFile.</td>
+                </tr>
+                <tr>
+                    <td>H2 no conservaba el entorno real requerido.</td>
+                    <td>Se configuró MariaDB de XAMPP con ddl-auto=update.</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="page-number">11</div>
+    </section>
+
+    <section class="page">
+        <div class="doc-header"><span>Bodega CEPA - Conclusiones y entrega</span></div>
+        <h2>13. Conclusiones</h2>
+        <ol>
+            <li>
+                El patrón MVC y la separación por capas permitieron organizar la vista,
+                la lógica y el acceso a datos de una forma clara.
+            </li>
+            <li>
+                El CRUD y MariaDB permiten que los productos y sus imágenes permanezcan
+                disponibles aun después de reiniciar la aplicación.
+            </li>
+            <li>
+                AJAX mejora la experiencia de uso y la API REST permite que otros
+                clientes trabajen con la misma información del inventario.
+            </li>
+        </ol>
+
+        <h2>14. Verificación de la entrega</h2>
+        <ul class="checklist">
+            <li>Proyecto Maven compilado correctamente.</li>
+            <li>Diez pruebas automatizadas aprobadas.</li>
+            <li>Login y cierre de sesión verificados.</li>
+            <li>CRUD, imagen persistente y filtros disponibles.</li>
+            <li>API REST verificada con códigos 200, 201, 204, 400 y 404.</li>
+            <li>README y .gitignore preparados para GitHub.</li>
+        </ul>
+
+        <div class="pending">
+            <div>[CAPTURA PENDIENTE]<small>Repositorio BodegaCEPA publicado en GitHub</small></div>
+        </div>
+
+        <div class="note">
+            Este inicio de sesión es un mecanismo manual y académico para proteger la
+            interfaz de la evaluación. No debe presentarse como seguridad lista para
+            producción.
+        </div>
+
+        <p style="margin-top: 12mm; text-align: center; color: #6d4c41;">
+            <strong>Fin de la documentación</strong>
+        </p>
+        <div class="page-number">12</div>
+    </section>
+</body>
+</html>

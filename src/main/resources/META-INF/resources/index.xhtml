@@ -1,0 +1,965 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Bodega CEPA | Gestión de inventario</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <style>
+        :root {
+            --cafe-oscuro: #4a2f28;
+            --cafe-medio: #6d4c41;
+            --crema: #f7f3ef;
+            --blanco: #fff;
+            --accion: #1976d2;
+            --exito: #2e7d32;
+            --peligro: #c62828;
+            --fondo: #eef1f4;
+            --texto: #263238;
+            --texto-suave: #66747b;
+            --borde: #dfe4e7;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: var(--texto);
+            background: var(--fondo);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .topbar {
+            color: #fff;
+            background: var(--cafe-oscuro);
+            box-shadow: 0 3px 16px rgba(45, 30, 25, .24);
+        }
+
+        .topbar-inner {
+            width: min(100% - 32px, 1240px);
+            min-height: 72px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .brand-area {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            color: var(--cafe-oscuro);
+            background: var(--crema);
+        }
+
+        .brand-mark .pi { font-size: 1.35rem; }
+
+        .brand-copy strong {
+            display: block;
+            font-size: 1.2rem;
+            letter-spacing: -.02em;
+        }
+
+        .brand-copy span {
+            display: block;
+            margin-top: 2px;
+            color: #e8ded9;
+            font-size: .84rem;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f5efec;
+            font-size: .9rem;
+        }
+
+        .logout-button {
+            color: #fff !important;
+            border-color: rgba(255,255,255,.65) !important;
+            background: transparent !important;
+        }
+
+        .main-content {
+            width: min(100% - 32px, 1240px);
+            margin: 28px auto 42px;
+        }
+
+        .page-heading {
+            margin-bottom: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: var(--cafe-oscuro);
+            font-size: clamp(1.65rem, 3vw, 2.2rem);
+            letter-spacing: -.035em;
+        }
+
+        .page-heading p {
+            margin: 6px 0 0;
+            color: var(--texto-suave);
+        }
+
+        .add-button {
+            min-height: 43px;
+            border-radius: 8px !important;
+            background: var(--accion) !important;
+            border-color: var(--accion) !important;
+            font-weight: 700 !important;
+            white-space: nowrap;
+        }
+
+        .summary-grid {
+            margin-bottom: 22px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .summary-card {
+            min-height: 116px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 19px;
+            border: 1px solid var(--borde);
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(43, 49, 52, .055);
+        }
+
+        .summary-icon {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: var(--accion);
+            background: #e8f1fb;
+        }
+
+        .summary-icon.coffee { color: var(--cafe-medio); background: #f1eae7; }
+        .summary-icon.green { color: var(--exito); background: #e8f3e9; }
+        .summary-icon .pi { font-size: 1.25rem; }
+
+        .summary-value {
+            display: block;
+            color: #1f292e;
+            font-size: 1.55rem;
+            font-weight: 750;
+            line-height: 1.1;
+        }
+
+        .summary-label {
+            display: block;
+            margin-top: 5px;
+            color: var(--texto-suave);
+            font-size: .82rem;
+        }
+
+        .content-card {
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 7px 24px rgba(43, 49, 52, .07);
+        }
+
+        .card-toolbar {
+            min-height: 69px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .card-toolbar h2 {
+            margin: 0;
+            color: var(--cafe-oscuro);
+            font-size: 1.08rem;
+        }
+
+        .card-toolbar small {
+            display: block;
+            margin-top: 4px;
+            color: var(--texto-suave);
+        }
+
+        .search-box {
+            position: relative;
+            width: min(100%, 290px);
+        }
+
+        .search-box .pi {
+            position: absolute;
+            z-index: 2;
+            left: 12px;
+            top: 50%;
+            color: #78868d;
+            transform: translateY(-50%);
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 39px;
+            padding-left: 36px !important;
+            border-radius: 8px !important;
+        }
+
+        .table-wrap { padding: 5px 8px 10px; }
+
+        .inventory-table thead th {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+            color: #3b464b !important;
+            border-color: #e4e8ea !important;
+            background: #f5f7f8 !important;
+            font-size: .84rem;
+        }
+
+        .inventory-table tbody td {
+            padding-top: 11px !important;
+            padding-bottom: 11px !important;
+            vertical-align: middle !important;
+            border-color: #edf0f1 !important;
+        }
+
+        .inventory-table .ui-column-filter {
+            width: 100%;
+            margin-top: 7px;
+            border-radius: 6px;
+        }
+
+        .inventory-table .ui-datatable-odd { background: #fafbfb; }
+        .inventory-table .ui-datatable-empty-message td { padding: 38px 16px !important; }
+
+        .product-thumb {
+            width: 72px;
+            height: 55px;
+            display: block;
+            object-fit: cover;
+            border: 1px solid #d8dfe2;
+            border-radius: 8px;
+            background: #f4f5f6;
+        }
+
+        .image-placeholder {
+            width: 72px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #66767d;
+            border: 1px dashed #bdc7cb;
+            border-radius: 8px;
+            background: #f4f6f7;
+            text-align: center;
+            font-size: .7rem;
+            line-height: 1.15;
+        }
+
+        .image-placeholder .pi { font-size: .9rem; }
+
+        .id-badge {
+            padding: 4px 8px;
+            color: var(--cafe-oscuro);
+            border-radius: 6px;
+            background: #f2ece9;
+            font-weight: 700;
+            font-size: .78rem;
+        }
+
+        .product-name { font-weight: 650; }
+
+        .category-tag {
+            display: inline-block;
+            padding: 5px 9px;
+            color: #435159;
+            border: 1px solid #dce2e5;
+            border-radius: 999px;
+            background: #f7f9fa;
+            font-size: .78rem;
+        }
+
+        .price {
+            color: var(--exito);
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .action-button {
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 8px !important;
+        }
+
+        .dialog-form { padding: 4px 4px 0; }
+
+        .form-section-title {
+            margin: 5px 0 13px;
+            color: var(--cafe-oscuro);
+            font-size: .94rem;
+            font-weight: 750;
+        }
+
+        .upload-zone .ui-fileupload {
+            border: 1px dashed #aebbc0;
+            border-radius: 10px;
+            background: #fafbfb;
+        }
+
+        .upload-zone .ui-fileupload-buttonbar {
+            border: 0;
+            background: transparent;
+        }
+
+        .upload-zone .ui-fileupload-content {
+            min-height: 80px;
+            border: 0;
+            border-top: 1px solid #e4e8ea;
+            background: transparent;
+        }
+
+        .preview-area {
+            margin-top: 13px;
+            padding: 13px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #e0e5e7;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+
+        .preview-image {
+            width: 150px;
+            height: 112px;
+            flex: 0 0 auto;
+            object-fit: cover;
+            border: 1px solid #d4dcdf;
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .preview-empty {
+            min-height: 86px;
+            display: grid;
+            place-items: center;
+            color: #6c7a80;
+            border-style: dashed;
+            text-align: center;
+            font-size: .86rem;
+        }
+
+        .preview-empty .pi {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 1.5rem;
+        }
+
+        .dialog-actions {
+            margin-top: 20px;
+            padding-top: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            border-top: 1px solid #e5e9eb;
+        }
+
+        .save-button {
+            background: var(--accion) !important;
+            border-color: var(--accion) !important;
+            font-weight: 700 !important;
+        }
+
+        .detail-layout {
+            display: grid;
+            grid-template-columns: minmax(200px, .9fr) minmax(240px, 1.1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .detail-image {
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            border: 1px solid #dce2e5;
+            border-radius: 11px;
+            background: #f7f8f9;
+        }
+
+        .detail-placeholder {
+            min-height: 230px;
+            display: grid;
+            place-items: center;
+            color: #69787f;
+            border: 1px dashed #bbc5c9;
+            border-radius: 11px;
+            background: #f5f7f8;
+            text-align: center;
+        }
+
+        .detail-placeholder .pi {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 2rem;
+        }
+
+        .detail-list { margin: 0; }
+
+        .detail-list div {
+            padding: 13px 0;
+            border-bottom: 1px solid #e8ebed;
+        }
+
+        .detail-list dt {
+            color: #6a787e;
+            font-size: .78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .detail-list dd {
+            margin: 5px 0 0;
+            color: #263238;
+            font-size: 1rem;
+        }
+
+        .ajax-loading {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 9999;
+            padding: 12px 16px;
+            color: #fff;
+            border-radius: 10px;
+            background: var(--cafe-oscuro);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .22);
+            font-size: .87rem;
+            font-weight: 650;
+        }
+
+        .ajax-loading .pi { margin-right: 7px; color: #fff; }
+
+        input:focus,
+        button:focus,
+        .ui-button:focus {
+            outline: 3px solid rgba(25, 118, 210, .24) !important;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 980px) {
+            .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 700px) {
+            .topbar-inner {
+                width: min(100% - 24px, 1240px);
+                padding: 12px 0;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .user-area {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .main-content { width: min(100% - 22px, 1240px); margin-top: 20px; }
+            .page-heading { align-items: stretch; flex-direction: column; }
+            .add-button { width: 100%; }
+            .card-toolbar { align-items: stretch; flex-direction: column; }
+            .search-box { width: 100%; }
+            .detail-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .summary-grid { grid-template-columns: 1fr; }
+            .summary-card { min-height: 92px; }
+            .user-chip span { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+            .dialog-actions { align-items: stretch; flex-direction: column-reverse; }
+            .dialog-actions .ui-button { width: 100%; }
+            .preview-area { align-items: stretch; flex-direction: column; }
+            .preview-image { width: 100%; height: 180px; }
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <p:ajaxStatus>
+        <f:facet name="start">
+            <div class="ajax-loading" role="status" aria-live="polite">
+                <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                Procesando...
+            </div>
+        </f:facet>
+    </p:ajaxStatus>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-area">
+                <div class="brand-mark" aria-hidden="true">
+                    <i class="pi pi-box"></i>
+                </div>
+                <div class="brand-copy">
+                    <strong>Bodega CEPA</strong>
+                    <span>Gestión de inventario</span>
+                </div>
+            </div>
+
+            <h:form id="formSesion">
+                <div class="user-area">
+                    <div class="user-chip" title="Usuario autenticado">
+                        <i class="pi pi-user" aria-hidden="true"></i>
+                        <span><h:outputText value="#{sessionScope.usuarioLogueado}"/></span>
+                    </div>
+                    <p:commandButton value="Cerrar sesión"
+                                     icon="pi pi-sign-out"
+                                     action="#{loginBean.cerrarSesion}"
+                                     process="@this"
+                                     ajax="false"
+                                     title="Cerrar la sesión actual"
+                                     styleClass="ui-button-outlined logout-button"/>
+                </div>
+            </h:form>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="page-heading" aria-labelledby="pageTitle">
+            <div>
+                <h1 id="pageTitle">Productos</h1>
+                <p>Consulta, organiza y actualiza los artículos almacenados.</p>
+            </div>
+
+            <h:form id="formAcciones">
+                <p:commandButton value="Agregar producto"
+                                 icon="pi pi-plus"
+                                 actionListener="#{productoBean.nuevo}"
+                                 process="@this"
+                                 update=":formProducto:panelProducto"
+                                 resetValues="true"
+                                 oncomplete="PF('cargadorImagen').clear(); PF('dialogoProducto').show();"
+                                 title="Registrar un producto nuevo"
+                                 styleClass="add-button"/>
+            </h:form>
+        </section>
+
+        <h:panelGroup id="resumenInventario"
+                      layout="block"
+                      styleClass="summary-grid">
+            <article class="summary-card">
+                <div class="summary-icon" aria-hidden="true"><i class="pi pi-box"></i></div>
+                <div>
+                    <h:outputText value="#{productoBean.totalProductos}" styleClass="summary-value"/>
+                    <span class="summary-label">Total de productos</span>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-icon coffee" aria-hidden="true"><i class="pi pi-tags"></i></div>
+                <div>
+                    <h:outputText value="#{productoBean.totalCategorias}" styleClass="summary-value"/>
+                    <span class="summary-label">Categorías distintas</span>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-icon green" aria-hidden="true"><i class="pi pi-dollar"></i></div>
+                <div>
+                    <h:outputText value="#{productoBean.precioPromedio}" styleClass="summary-value">
+                        <f:convertNumber type="currency"
+                                         currencySymbol="$"
+                                         minFractionDigits="2"
+                                         maxFractionDigits="2"/>
+                    </h:outputText>
+                    <span class="summary-label">Precio promedio</span>
+                </div>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-icon" aria-hidden="true"><i class="pi pi-image"></i></div>
+                <div>
+                    <h:outputText value="#{productoBean.productosConImagen}" styleClass="summary-value"/>
+                    <span class="summary-label">Productos con imagen</span>
+                </div>
+            </article>
+        </h:panelGroup>
+
+        <h:form id="formTabla">
+            <p:growl id="mensajes"
+                     showDetail="true"
+                     life="4200"
+                     skipDetailIfEqualsSummary="true"/>
+
+            <section class="content-card" aria-labelledby="tableTitle">
+                <div class="card-toolbar">
+                    <div>
+                        <h2 id="tableTitle">Inventario registrado</h2>
+                        <small>Filtra por nombre o categoría para encontrar un producto.</small>
+                    </div>
+                    <div class="search-box">
+                        <i class="pi pi-search" aria-hidden="true"></i>
+                        <p:inputText id="filtroGlobal"
+                                     onkeyup="PF('tablaInventario').filter()"
+                                     placeholder="Buscar en el inventario"
+                                     title="Buscar productos"
+                                     styleClass="search-input"/>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <p:dataTable id="tablaProductos"
+                                 widgetVar="tablaInventario"
+                                 value="#{productoBean.productos}"
+                                 var="producto"
+                                 rowKey="#{producto.id}"
+                                 paginator="true"
+                                 paginatorPosition="bottom"
+                                 rows="5"
+                                 rowsPerPageTemplate="5,10,15"
+                                 currentPageReportTemplate="{startRecord}-{endRecord} de {totalRecords}"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 emptyMessage="No hay productos registrados. Usa “Agregar producto” para comenzar."
+                                 globalFilterOnly="false"
+                                 reflow="true"
+                                 stripedRows="true"
+                                 styleClass="inventory-table">
+
+                        <p:column headerText="Imagen"
+                                  style="width:100px"
+                                  exportable="false">
+                            <h:panelGroup rendered="#{not empty producto.imagenBase64}">
+                                <img src="#{producto.imagenBase64}"
+                                     alt="Imagen de #{producto.nombre}"
+                                     class="product-thumb"/>
+                            </h:panelGroup>
+                            <h:panelGroup rendered="#{empty producto.imagenBase64}">
+                                <div class="image-placeholder">
+                                    <i class="pi pi-image" aria-hidden="true"></i>
+                                    <span>Sin imagen</span>
+                                </div>
+                            </h:panelGroup>
+                        </p:column>
+
+                        <p:column headerText="ID"
+                                  sortBy="#{producto.id}"
+                                  style="width:74px">
+                            <h:outputText value="#{producto.id}" styleClass="id-badge"/>
+                        </p:column>
+
+                        <p:column headerText="Nombre"
+                                  sortBy="#{producto.nombre}"
+                                  filterBy="#{producto.nombre}"
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{producto.nombre}" styleClass="product-name"/>
+                        </p:column>
+
+                        <p:column headerText="Categoría"
+                                  sortBy="#{producto.categoria}"
+                                  filterBy="#{producto.categoria}"
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{producto.categoria}" styleClass="category-tag"/>
+                        </p:column>
+
+                        <p:column headerText="Precio"
+                                  sortBy="#{producto.precio}"
+                                  style="width:135px">
+                            <h:outputText value="#{producto.precio}" styleClass="price">
+                                <f:convertNumber type="currency"
+                                                 currencySymbol="$"
+                                                 minFractionDigits="2"
+                                                 maxFractionDigits="2"/>
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Acciones"
+                                  style="width:165px"
+                                  exportable="false">
+                            <div class="action-buttons">
+                                <p:commandButton id="verProducto"
+                                                 icon="pi pi-eye"
+                                                 actionListener="#{productoBean.seleccionar(producto)}"
+                                                 process="@this"
+                                                 update=":formDetalle:panelDetalle"
+                                                 oncomplete="PF('dialogoDetalle').show()"
+                                                 title="Ver detalles de #{producto.nombre}"
+                                                 ariaLabel="Ver detalles"
+                                                 styleClass="ui-button-info ui-button-outlined action-button"/>
+                                <p:tooltip for="verProducto" value="Ver detalle"/>
+
+                                <p:commandButton id="editarProducto"
+                                                 icon="pi pi-pencil"
+                                                 actionListener="#{productoBean.seleccionar(producto)}"
+                                                 process="@this"
+                                                 update=":formProducto:panelProducto"
+                                                 resetValues="true"
+                                                 oncomplete="PF('cargadorImagen').clear(); PF('dialogoProducto').show();"
+                                                 title="Editar #{producto.nombre}"
+                                                 ariaLabel="Editar producto"
+                                                 styleClass="ui-button-outlined action-button"/>
+                                <p:tooltip for="editarProducto" value="Editar producto"/>
+
+                                <p:commandButton id="eliminarProducto"
+                                                 icon="pi pi-trash"
+                                                 actionListener="#{productoBean.eliminar(producto)}"
+                                                 process="@this"
+                                                 update="tablaProductos mensajes :resumenInventario"
+                                                 title="Eliminar #{producto.nombre}"
+                                                 ariaLabel="Eliminar producto"
+                                                 styleClass="ui-button-danger ui-button-outlined action-button">
+                                    <p:confirm header="Confirmar eliminación"
+                                               message="¿Deseas eliminar el producto “#{producto.nombre}”? Esta acción no se puede deshacer."
+                                               icon="pi pi-exclamation-triangle"/>
+                                </p:commandButton>
+                                <p:tooltip for="eliminarProducto" value="Eliminar producto"/>
+                            </div>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </section>
+
+            <p:confirmDialog global="true"
+                             responsive="true"
+                             showEffect="fade"
+                             hideEffect="fade">
+                <p:commandButton value="Sí, eliminar"
+                                 type="button"
+                                 icon="pi pi-trash"
+                                 styleClass="ui-confirmdialog-yes ui-button-danger"/>
+                <p:commandButton value="Cancelar"
+                                 type="button"
+                                 icon="pi pi-times"
+                                 styleClass="ui-confirmdialog-no ui-button-secondary"/>
+            </p:confirmDialog>
+        </h:form>
+    </main>
+
+    <p:dialog id="productoDialogo"
+              header="#{empty productoBean.producto.id ? 'Nuevo producto' : 'Editar producto'}"
+              widgetVar="dialogoProducto"
+              modal="true"
+              closable="true"
+              closeOnEscape="true"
+              resizable="false"
+              responsive="true"
+              width="680">
+        <h:form id="formProducto" enctype="multipart/form-data">
+            <p:outputPanel id="panelProducto" styleClass="dialog-form">
+                <div class="form-section-title">Información general</div>
+
+                <b:row>
+                    <b:column col-md="12">
+                        <b:inputText id="nombre"
+                                     label="Nombre del producto"
+                                     value="#{productoBean.producto.nombre}"
+                                     required="true"
+                                     requiredMessage="El nombre es obligatorio."
+                                     maxlength="100"
+                                     placeholder="Ej. Laptop HP"/>
+                        <p:message for="nombre"/>
+                    </b:column>
+                </b:row>
+
+                <b:row>
+                    <b:column col-md="7">
+                        <b:inputText id="categoria"
+                                     label="Categoría"
+                                     value="#{productoBean.producto.categoria}"
+                                     required="true"
+                                     requiredMessage="La categoría es obligatoria."
+                                     maxlength="150"
+                                     placeholder="Ej. Tecnología"/>
+                        <p:message for="categoria"/>
+                    </b:column>
+
+                    <b:column col-md="5">
+                        <b:inputText id="precio"
+                                     label="Precio (USD)"
+                                     value="#{productoBean.producto.precio}"
+                                     required="true"
+                                     requiredMessage="El precio es obligatorio."
+                                     placeholder="0.00">
+                            <f:validateDoubleRange minimum="0.01"/>
+                        </b:inputText>
+                        <p:message for="precio"/>
+                    </b:column>
+                </b:row>
+
+                <div class="form-section-title">Imagen del producto</div>
+                <div class="upload-zone">
+                    <p:fileUpload id="archivoImagen"
+                                  widgetVar="cargadorImagen"
+                                  listener="#{productoBean.cargarImagen}"
+                                  mode="advanced"
+                                  auto="true"
+                                  dragDropSupport="true"
+                                  accept=".jpg,.jpeg,.png,.webp"
+                                  chooseLabel="Seleccionar imagen"
+                                  uploadLabel="Subir"
+                                  cancelLabel="Cancelar"
+                                  invalidFileMessage="Formato no permitido."
+                                  invalidSizeMessage="La imagen supera el máximo de 2 MB."
+                                  update="vistaImagen :formTabla:mensajes">
+                        <p:validateFile sizeLimit="2097152"
+                                        fileLimit="1"
+                                        allowTypes="/(\.|\/)(jpg|jpeg|png|webp)$/"
+                                        contentType="true"/>
+                    </p:fileUpload>
+                </div>
+
+                <p:outputPanel id="vistaImagen">
+                    <h:panelGroup rendered="#{not empty productoBean.producto.imagenBase64}">
+                        <div class="preview-area">
+                            <img src="#{productoBean.producto.imagenBase64}"
+                                 alt="Vista previa de la imagen"
+                                 class="preview-image"/>
+                            <div>
+                                <strong>Vista previa</strong>
+                                <p>Si no seleccionas otra imagen, esta se conservará.</p>
+                                <p:commandButton value="Quitar imagen"
+                                                 icon="pi pi-trash"
+                                                 actionListener="#{productoBean.quitarImagen}"
+                                                 process="@this"
+                                                 update="vistaImagen :formTabla:mensajes"
+                                                 title="Quitar la imagen al guardar"
+                                                 styleClass="ui-button-danger ui-button-outlined"/>
+                            </div>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{empty productoBean.producto.imagenBase64}">
+                        <div class="preview-area preview-empty">
+                            <div>
+                                <i class="pi pi-image" aria-hidden="true"></i>
+                                Sin imagen seleccionada. Puedes arrastrar una aquí o usar el botón superior.
+                            </div>
+                        </div>
+                    </h:panelGroup>
+                </p:outputPanel>
+
+                <div class="dialog-actions">
+                    <p:commandButton value="Cancelar"
+                                     icon="pi pi-times"
+                                     type="button"
+                                     onclick="PF('dialogoProducto').hide()"
+                                     title="Cerrar sin guardar"
+                                     styleClass="ui-button-secondary ui-button-outlined"/>
+                    <p:commandButton id="guardarProducto"
+                                     value="Guardar producto"
+                                     icon="pi pi-save"
+                                     action="#{productoBean.guardar}"
+                                     process="@form"
+                                     update="@form :formTabla:tablaProductos :formTabla:mensajes :resumenInventario"
+                                     oncomplete="if (!args.validationFailed) { PF('cargadorImagen').clear(); PF('dialogoProducto').hide(); }"
+                                     title="Guardar los datos del producto"
+                                     styleClass="save-button"/>
+                </div>
+
+                <p:blockUI block="panelProducto" trigger="guardarProducto">
+                    <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                    Guardando...
+                </p:blockUI>
+            </p:outputPanel>
+        </h:form>
+    </p:dialog>
+
+    <p:dialog id="detalleDialogo"
+              header="Detalle del producto"
+              widgetVar="dialogoDetalle"
+              modal="true"
+              closable="true"
+              closeOnEscape="true"
+              resizable="false"
+              responsive="true"
+              width="700">
+        <h:form id="formDetalle">
+            <p:outputPanel id="panelDetalle">
+                <div class="detail-layout">
+                    <div>
+                        <h:panelGroup rendered="#{not empty productoBean.producto.imagenBase64}">
+                            <img src="#{productoBean.producto.imagenBase64}"
+                                 alt="Imagen de #{productoBean.producto.nombre}"
+                                 class="detail-image"/>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{empty productoBean.producto.imagenBase64}">
+                            <div class="detail-placeholder">
+                                <div>
+                                    <i class="pi pi-image" aria-hidden="true"></i>
+                                    Producto sin imagen
+                                </div>
+                            </div>
+                        </h:panelGroup>
+                    </div>
+
+                    <dl class="detail-list">
+                        <div>
+                            <dt>ID</dt>
+                            <dd><h:outputText value="#{productoBean.producto.id}"/></dd>
+                        </div>
+                        <div>
+                            <dt>Nombre</dt>
+                            <dd><h:outputText value="#{productoBean.producto.nombre}"/></dd>
+                        </div>
+                        <div>
+                            <dt>Categoría</dt>
+                            <dd><h:outputText value="#{productoBean.producto.categoria}"/></dd>
+                        </div>
+                        <div>
+                            <dt>Precio</dt>
+                            <dd>
+                                <h:outputText value="#{productoBean.producto.precio}" styleClass="price">
+                                    <f:convertNumber type="currency"
+                                                     currencySymbol="$"
+                                                     minFractionDigits="2"
+                                                     maxFractionDigits="2"/>
+                                </h:outputText>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </p:outputPanel>
+        </h:form>
+    </p:dialog>
+</h:body>
+</html>
